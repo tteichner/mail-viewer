@@ -8,31 +8,22 @@ jobs:
   publish:
     runs-on: [self-hosted, Linux]
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
       - run: npm ci --legacy-peer-deps
-      - uses: actions/create-release@latest
-        id: create_release
+      - run: npm run publish
+        name: publish
+      - uses: softprops/action-gh-release@v3
         name: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tag_name: ${{ github.ref }}
-          release_name: Release ${{ github.ref }}
+          tag_name: ${{ github.ref_name }}
+          name: Release ${{ github.ref_name }}
           body: |
-            New release by tag ${{ github.ref }}
+            New release by tag ${{ github.ref_name }}
           draft: false
           prerelease: false
-      - run: npm run publish
-        name: publish
-      - uses: actions/upload-release-asset@v1
-        name: upload
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ./RELEASE.zip
-          asset_name: RELEASE.zip
-          asset_content_type: application/zip
+          files: ./RELEASE.zip
