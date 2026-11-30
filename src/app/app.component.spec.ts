@@ -1,21 +1,15 @@
-import {TestBed} from '@angular/core/testing';
+﻿import {TestBed} from '@angular/core/testing';
 import {AppComponent} from './app.component';
-import {provideHttpClient, withInterceptorsFromDi, withXhr} from '@angular/common/http';
-import {BrowserModule} from '@angular/platform-browser';
-import {RouterModule} from "@angular/router";
+import {AppModule} from './app.module';
+import {beforeEach, describe, expect, it} from 'vitest';
 
 describe('AppComponent', () => {
     beforeEach(async () => {
         await TestBed.configureTestingModule({
             imports: [
-                RouterModule.forRoot([]),
-                BrowserModule,
-            ],
-            declarations: [
-                AppComponent
+                AppModule,
             ],
             providers: [
-                provideHttpClient(withXhr(), withInterceptorsFromDi()),
                 {
                     provide: 'APP_VERSION',
                     useValue: '1.0.0'

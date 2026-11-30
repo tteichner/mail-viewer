@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     name: Analyze
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     steps:
       - name: checkout repo
         uses: actions/checkout@v3

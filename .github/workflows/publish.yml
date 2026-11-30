@@ -6,12 +6,12 @@ on:
       - '*'
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux]
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v6
       - uses: actions/setup-node@v3
         with:
-          node-version: 24
+          node-version: 26
       - run: npm ci --legacy-peer-deps
       - uses: actions/create-release@latest
         id: create_release
