@@ -13,7 +13,7 @@
     "postrelease": "chmod a+x .scripts/post-release.sh && bash .scripts/post-release.sh",
     "publish": "npm run build",
     "postpublish": "node .scripts/archive.js",
-    "test": "ng test",
+    "test": "ng test --watch=false",
     "test:lint": "eslint src"
   },
   "private": true,

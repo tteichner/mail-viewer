@@ -90,9 +90,7 @@
           "options": {
             "runner": "vitest",
             "buildTarget": "mail-viewer:build",
-            "polyfills": [
-              "src/polyfills.ts"
-            ],
+            "polyfills": [],
             "tsConfig": "tsconfig.spec.json"
           }
         },
